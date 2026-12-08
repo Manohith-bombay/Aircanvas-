@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  /* Core Colors */
+  --bg-color: #0b0d12;
+  --text-primary: #eef1f6;
+  --text-muted: #8a92a6;
+  --accent-cyan: #5eeacf;
+  --accent-coral: #ff6a5f;
+  --accent-yellow: #ffd23d;
+  --paper: #fbfaf6;
+
+  /* Liquid Glass Aesthetics */
+  --glass-bg: rgba(20, 24, 36, 0.4);
+  --glass-bg-hover: rgba(20, 24, 36, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-strong: rgba(255, 255, 255, 0.15);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --glass-blur: blur(16px);
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: 
+    radial-gradient(1200px 600px at 15% -10%, rgba(94,234,207,.1), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255,106,95,.08), transparent 55%),
+    var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: rgba(94, 234, 207, 0.2);
+}
+
+/* Base Glass Class */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+}
+
+/* Buttons */
+button {
+  font-family: 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.btn.primary {
+  background: rgba(94, 234, 207, 0.15);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent-cyan);
+  color: #04211c;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dwell Target Animation */
+.dwell-target {
+  position: relative;
+  overflow: hidden;
+}
+
+.dwell-target::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--accent-cyan);
+  width: var(--dwell-progress, 0%);
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
